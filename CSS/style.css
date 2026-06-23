@@ -1,0 +1,438 @@
+@import '../node_modules/@fortawesome/fontawesome-free/css/all.min.css';
+
+*, p, h1, h2, h3, h4, h5, h6, a {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #F4F7FC; 
+}
+
+.p-3-5 {
+    padding: 1.25em;
+}
+
+.py-2-5 {
+    padding-block: 0.8em;
+}
+
+nav {
+    background-image: linear-gradient(to right, #5039F7, #9811FB);
+}
+
+nav a.navbar-brand {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+nav i.fa-plus {
+    font-size: 1em;
+    background-color: #A847FB;
+    width: 40px;
+    height: 40px;
+}
+
+
+/* ------------------ تنسيقات الـ Modal والفورم ------------------ */
+.modal-field-icon {
+    color: #94A3B8;
+    font-size: 0.95em;
+}
+
+.custom-input {
+    border: 1.5px solid #E2E8F0;
+    border-radius: 8px;
+    color: #1E293B;
+    font-size: 14px;
+}
+
+.custom-input:focus {
+    border-color: #5039F7;
+    box-shadow: 0 0 0 3px rgba(80, 57, 247, 0.15);
+}
+
+.custom-input::placeholder {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+/* زر Cancel */
+.btn-cancel {
+    background-color: #F8FAFC;
+    color: #64748B;
+    border: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.btn-cancel:hover {
+    background-color: #F1F5F9;
+    color: #475569;
+}
+
+.btn-add {
+    background-color: #5039F7;
+    color: #FFF;
+    border: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background-color: #4026D7;
+    color: #FFF;
+}
+
+.btn-close:focus {
+    box-shadow: none;
+}
+
+/* الكلاس اللي هيتضاف للـ input لما يكون فيه خطأ */
+.is-invalid-custom {
+    border-color: #DC2626 !important; /* لون أحمر صريح للحدود */
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1) !important; /* توهج أحمر خفيف حول الحقل */
+}
+
+/* ------------------ تنسيق الكروت وتوحيد ارتفاعها ------------------ */
+
+.card {
+    border: 1px solid #E2E8F0;
+    border-radius: 16px !important;
+    min-height: 500px; 
+    background-color: #FFF;
+}
+
+main .row .col-md-4 .card .card-header i.todo-icon {
+    color: #62748E;
+    background-color: #F1F5F9;
+    font-size: 1.2em;
+}
+
+main .row .col-md-4 .card .card-header i.progress-icon {
+    color: #D97706;
+    background-color: #FEF3C7;
+    font-size: 1.2em;
+}
+
+main .row .col-md-4 .card .card-header i.completed-icon {
+    color: #059669;
+    background-color: #D1FAE5;
+    font-size: 1.2em;
+}
+
+main .row .col-md-4 .card .card-header .text h2 {
+    color: #1d293d;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+main .row .col-md-4 .card .card-header .text p {
+    color: #90a1b9;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ------------------ تنسيق الـ Empty State (الفولدر) ------------------ */
+
+.card-body {
+    min-height: 400px;
+}
+
+.card-empty i.empty-folder-icon {
+    font-size: 3rem;
+    color: #CBD5E1; 
+}
+
+.card-empty h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.card-empty p {
+    font-size: 13px;
+    color: #94A3B8;
+    margin-top: 4px;
+}
+
+/* ------------------ استايل كارت التاسك التفصيلي ------------------ */
+
+.task-item {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 16px;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+}
+
+/* التنسيقات الخاصة بالنصوص */
+.task-item .task-id {
+    color: #90a1b9;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.task-item .task-title {
+    color: #1d293d;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.task-item .task-desc {
+    color: #62748e;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* استايل الـ Badges العام */
+.task-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ألوان الـ Priority Badges الناعمة */
+.badge-priority-low {
+    background-color: #EFF6FF;
+    color: #2563EB;
+}
+
+.badge-priority-medium {
+    background-color: #FFFBEB;
+    color: #D97706;
+}
+
+.badge-priority-high {
+    background-color: #FEF2F2;
+    color: #DC2626;
+}
+
+/* الـ Due Soon باللون البرتقالي الهادي */
+.badge-due-soon {
+    background-color: #FFF7ED;
+    color: #e55c00;
+}
+
+/* قسم التاريخ والوقت */
+.task-meta {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.text-orange {
+    color: #EA580C;
+}
+
+.text-gray {
+    color: #90a1b9;
+}
+
+.task-divider {
+    border-top: 1px solid #F1F5F9;
+    opacity: 1;
+}
+
+/* ------------------ أزرار الكارت (تطابق الصورة 100%) ------------------ */
+
+/* زر Start الأصفر الناعم */
+.btn-task-start {
+    background-color: #FEF3C6 ;
+    color: #b55200 ;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 0.2s;
+    width: 25%;
+}
+
+.btn-task-start:hover {
+    background-color: #FEE685;
+    color: #b55200 ;
+}
+
+/* زر Complete الأخضر الناعم */
+.btn-task-complete {
+    background-color: #D0FAE5 ;
+    color: #007a55 ;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-task-complete:hover {
+    color: #007a55 ;
+    background-color: #A4F4CF ;
+}
+
+/* زر To Do الرمادي الناعم (الخاص بمرحلة In Progress) */
+.btn-task-todo {
+    background-color: #F1F5F9;
+    color: #314158;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.btn-task-todo:hover {
+    background-color: #E2E8F0;
+}
+
+
+/* ------------------ أزرار التعديل والحذف مع تأثير الـ Hover ------------------ */
+
+/* تصفير ستايل أزرار الحذف والتعديل الافتراضية */
+.btn-action {
+    background: none;
+    border: none;
+    padding: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* لون أيقونة التعديل (رمادي أزرق هادي) ولما نقف عليها */
+.edit-btn {
+    color: #90A1B9;
+}
+.edit-btn:hover {
+    color: #615FFF; /* بيغمق شوية زي الصورة */
+}
+
+/* لون أيقونة الحذف ولما نقف عليها */
+.delete-btn {
+    color: #90A1B9;
+}
+.delete-btn:hover {
+    color: #EF4444; /* بيقلب أحمر عند الحذف */
+}
+
+/* حالة الأيقونات الافتراضية: مخفية تماماً وعاملة إزاحة بسيطة لتحت */
+.task-item .task-actions {
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* تأثير الـ Hover السحري: لما الماوس يلمس الكارد */
+.task-item:hover {
+    border-color: rgba(226, 232, 240, 1);
+    
+    /* الشادو بيكبر ويزيد من تحت بشكل ناعم جداً مطابق للصورة */
+    box-shadow: 0 10px 20px -3px rgba(15, 23, 42, 0.06), 
+                0 4px 6px -2px rgba(15, 23, 42, 0.03);
+}
+
+/* إظهار الأيقونات ورجوعها لمكانها الطبيعي عند الـ Hover */
+.task-item:hover .task-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* جعل الانتقالات على الكارد ناعمة وسلسة للعين */
+.task-item {
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* كلاس لشطب عنوان التاسك المكتملة */
+.task-completed-title {
+    text-decoration: line-through;
+}
+
+/* تصميم إشعار النجاح الجانبي */
+.toast-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #059669; /* لون أخضر مريح */
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------ تنسيق الـ Footer ------------------ */
+.main-footer {
+    background-color: #0F172A; /* اللون الكحلي الغامق جداً المطابق للصورة */
+    color: #94A3B8;            /* لون النص الرمادي الهادي */
+    height: 60px;              /* تحديد ارتفاع مناسب للـ footer */
+    font-size: 14px;
+    font-weight: 400;
+    width: 100%;
+}
+
+/* لو حابة الـ footer يفضل دايماً ثابت تحت في الشاشة حتى لو الصفحة فاضية */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1; /* ده بيخلي محتوى الصفحة يملأ الفراغ ويطرد الـ footer لتحت خالص */
+}
